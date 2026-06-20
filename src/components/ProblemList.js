@@ -13,16 +13,29 @@ export default function ProblemList({ problems, onDelete }) {
               background: "#1e293b",
               padding: "15px",
               marginBottom: "10px",
-              borderRadius: "8px",
+              borderRadius: "10px",
             }}
           >
             <h3>{p.name}</h3>
-            <p>Platform: {p.platform}</p>
-            <p>Difficulty: {p.difficulty}</p>
+
+            <p>💻 {p.platform}</p>
+
+            <p>📊 {p.difficulty}</p>
+
             <p>📅 {p.date}</p>
 
-            <button onClick={() => onDelete(p.id)}>
-              Delete
+            <button
+              onClick={() => onDelete(p.id)}
+              style={{
+                background: "red",
+                color: "white",
+                border: "none",
+                padding: "8px 12px",
+                borderRadius: "5px",
+                cursor: "pointer",
+              }}
+            >
+              🗑 Delete
             </button>
           </div>
         ))

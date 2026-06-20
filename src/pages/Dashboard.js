@@ -7,6 +7,8 @@ import AddProblem from "./AddProblem";
 import GoalTracker from "../components/GoalTracker";
 import DifficultyChart from "../components/DifficultyChart";
 import SearchBar from "../components/SearchBar";
+import PlatformStats from "../components/PlatformStats";
+import WeeklyChart from "../components/WeeklyChart";
 export default function Dashboard() {
   const [problems, setProblems] = useState([]);
 const [search, setSearch] = useState("");
@@ -74,6 +76,8 @@ const deleteProblem = (id) => {
         />
       </div>
       <AddProblem onAdd={addProblem} />
+      <WeeklyChart problems={problems} />
+      <PlatformStats problems={problems} />
 <GoalTracker solved={problems.length} />
 <SearchBar search={search} setSearch={setSearch} />
 <DifficultyChart
@@ -85,7 +89,7 @@ const deleteProblem = (id) => {
        problems={filteredProblems} 
        onDelete={deleteProblem}
        />
-      <AddProblem onAdd={addProblem} />
+      
     </div>
   </div>
 );
