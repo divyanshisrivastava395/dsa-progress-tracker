@@ -57,10 +57,6 @@ const deleteProblem = (id) => {
         }}
       >
 
-        <StatsCard title="Total Solved" value={problems.length} />
-<StatsCard title="Easy" value={easyCount} />
-<StatsCard title="Medium" value={mediumCount} />
-<StatsCard title="Hard" value={hardCount} />
 
         <StatsCard
           title="Easy"
@@ -77,6 +73,7 @@ const deleteProblem = (id) => {
           value={problems.filter((p) => p.difficulty === "Hard").length}
         />
       </div>
+      <AddProblem onAdd={addProblem} />
 <GoalTracker solved={problems.length} />
 <SearchBar search={search} setSearch={setSearch} />
 <DifficultyChart

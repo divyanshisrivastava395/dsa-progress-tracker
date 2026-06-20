@@ -19,6 +19,7 @@ export default function ProblemList({ problems, onDelete }) {
             <h3>{p.name}</h3>
             <p>Platform: {p.platform}</p>
             <p>Difficulty: {p.difficulty}</p>
+            <p>📅 {p.date}</p>
 
             <button onClick={() => onDelete(p.id)}>
               Delete

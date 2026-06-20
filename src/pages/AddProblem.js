@@ -9,11 +9,12 @@ export default function AddProblem({ onAdd }) {
     if (!name) return;
 
     onAdd({
-      id: Date.now(),
-      name,
-      platform,
-      difficulty
-    });
+  id: Date.now(),
+  name,
+  platform,
+  difficulty,
+  date: new Date().toLocaleDateString()
+});
 
     setName("");
     setPlatform("");
