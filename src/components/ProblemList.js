@@ -1,16 +1,29 @@
-export default function ProblemList({ problems, onDelete }) {
+export default function ProblemList({
+  problems,
+  onDelete,
+  onEdit,
+  onSelect,
+})
+ {
   return (
     <div style={{ padding: "20px", color: "white" }}>
       <h2>Problems</h2>
-
+<h1>Problems Count: {problems.length}</h1>
       {problems.length === 0 ? (
         <p>No problems added yet.</p>
       ) : (
         problems.map((p) => (
           <div
             key={p.id}
+            onClick={() => onSelect(p)}
             style={{
-              background: "#1e293b",
+              cursor: "pointer",
+              background:
+                p.difficulty === "Easy"
+                  ? "#22c55e"
+                  : p.difficulty === "Medium"
+                  ? "#f59e0b"
+                  : "#ef4444",
               padding: "15px",
               marginBottom: "10px",
               borderRadius: "10px",
@@ -25,7 +38,22 @@ export default function ProblemList({ problems, onDelete }) {
             <p>📅 {p.date}</p>
 
             <button
-              onClick={() => onDelete(p.id)}
+              onClick={(e) => {
+                e.stopPropagation();
+                onEdit(p);
+              }}
+              style={{
+                marginRight: "10px",
+              }}
+            >
+              ✏️ Edit
+            </button>
+
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                onDelete(p.id);
+              }}
               style={{
                 background: "red",
                 color: "white",
